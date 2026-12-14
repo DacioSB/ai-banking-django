@@ -52,13 +52,14 @@
                     <td><strong>{{doc.title}}</strong></td>
                     <td>{{doc.get_document_type_display}}</td>
                     <td>{{doc.customer_name}} <small class="text-muted">{{doc.customer_id}}</small> </td>
-                    <td><span class="badge badge-{{doc.status}}">{{doc.get_document_status_display}}</span></td>
+                    <td><span class="badge badge-{{doc.status}}">{{doc.get_status_display}}</span></td>
                     <td>{{ doc.created_at|date:"M d, Y" }}</td>
-                    {% comment %} TODO: table css {% endcomment %}
                 </tr>
             {% endfor %}
                 
         </table>
+
+        {% else %}
         
     {% endif %}
 </div>
