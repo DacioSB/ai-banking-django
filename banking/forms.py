@@ -4,9 +4,8 @@ from banking.models import BankingDocument
 
 
 class DocumentUploadForm(forms.ModelForm):
-    
     class Meta:
-        model = BankingDocument()
+        model = BankingDocument
         fields = ['title', 'content', 'document_type', 'customer_name', 'customer_id', 'status']
         widgets = {
             "content": forms.Textarea(attrs={"rows": 8, "placeholder": "Paste or type the full document content here..."}),

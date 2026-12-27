@@ -33,3 +33,29 @@ class DocumentListFilterTests(TestCase):
                 response = self.client.get("/", params)
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(list(response.context["documents"]), expected)
+
+
+class DocumentUploadTests(TestCase):
+    def test_upload_page_renders_form(self):
+        response = self.client.get("/documents/upload")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<form method="post">')
+        self.assertContains(response, "Upload Document")
+
+    def test_upload_creates_document_and_workflow_tasks(self):
+        response = self.client.post(
+            "/documents/upload",
+            {
+                "title": "Loan application",
+                "content": "Application details",
+                "document_type": "loan_application",
+                "customer_name": "Alex Example",
+                "customer_id": "customer-1",
+                "status": "pending",
+            },
+        )
+
+        self.assertRedirects(response, "/")
+        document = BankingDocument.objects.get(title="Loan application")
+        self.assertEqual(document.tasks.count(), 3)

@@ -1,0 +1,16 @@
+{% extends "banking/base.html" %}
+{% block title %}Upload Document — BankFlow{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:42rem; margin:0 auto;">
+    <div class="card-header">
+        <span class="card-title">Upload Banking Document</span>
+        <span class="badge badge-processing">New Workflow Generator</span>
+    </div>
+    {% comment %} <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Upload Document</button>
+    </form> {% endcomment %}
+</div>
+{% endblock %}
