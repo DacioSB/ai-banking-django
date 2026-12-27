@@ -8,19 +8,19 @@ from banking.models import BankingDocument, WorkflowTask
 
 def document_list(request: HttpRequest):
     documents = BankingDocument.objects.all()
-    type = request.GET.get("type")
+    document_type = request.GET.get("type")
     status = request.GET.get("status")
 
-    if type:
-        documents = documents.filter(type)
+    if document_type:
+        documents = documents.filter(document_type=document_type)
     if status:
-        documents = documents.filter(status)
+        documents = documents.filter(status=status)
 
     context = {
         "documents": documents,
         "document_types": BankingDocument.DOCUMENT_TYPES,
         "status_choices": BankingDocument.STATUS_CHOICES,
-        "current_type": type,
+        "current_type": document_type,
         "current_status": status
     }
     return render(request, 'banking/document_list.html', context)
